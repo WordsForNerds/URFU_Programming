@@ -1,0 +1,42 @@
+package ru.arkhipov.MySecondTestAppSpringBoot.model;
+
+import lombok.Data;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Max;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class Request {
+
+    // 1. Добавил доп валидацию полей
+    @NotBlank
+    @Size(max = 32)
+    private String uid;
+
+    @NotBlank
+    @Size(max = 32)
+    private String operationUid;
+
+    private String systemName;
+
+    @NotBlank
+    private String systemTime;
+
+    private String source;
+
+    @Min(1)
+    @Max(100000)
+    private int communicationId;
+
+    private int templateId;
+    private int productCode;
+    private int smsCode;
+}
