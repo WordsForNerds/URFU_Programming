@@ -1,12 +1,16 @@
-package ru.arkhipov.MyThirdTestAppSpringBoot.service;
+package ru.arkhipov.MyThirdTestAppSpringBoot.service.validation;
+
 
 import org.springframework.stereotype.Service;
 import org.springframework.validation.BindingResult;
 
 import ru.arkhipov.MyThirdTestAppSpringBoot.exception.ValidationFailedException;
 
+
 @Service
 public interface ValidationService {
 
-    void isValid(BindingResult bindingResult) throws ValidationFailedException;
+    void isValid(BindingResult bindingResult)
+         throws ValidationFailedException;
+
 }

@@ -1,5 +1,6 @@
 package ru.arkhipov.MySecondTestAppSpringBoot.model;
 
+
 public enum Systems {
 
     ERP("Enterprise Resource Planning"),
@@ -9,10 +10,13 @@ public enum Systems {
     private final String description;
 
     Systems(String description) {
+
         this.description = description;
     }
 
     public String getDescription() {
+
         return description;
     }
+
 }

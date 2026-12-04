@@ -1,5 +1,6 @@
 package ru.arkhipov.MyThirdTestAppSpringBoot.controller;
 
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -8,20 +9,22 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.validation.Valid;
-import lombok.extern.slf4j.Slf4j;
-import ru.arkhipov.MyThirdTestAppSpringBoot.exception.UnsupportedCodeException;
-import ru.arkhipov.MyThirdTestAppSpringBoot.exception.ValidationFailedException;
+import ru.arkhipov.MyThirdTestAppSpringBoot.model.Request;
+import ru.arkhipov.MyThirdTestAppSpringBoot.model.Response;
 import ru.arkhipov.MyThirdTestAppSpringBoot.model.Codes;
 import ru.arkhipov.MyThirdTestAppSpringBoot.model.ErrorCodes;
 import ru.arkhipov.MyThirdTestAppSpringBoot.model.ErrorMessages;
-import ru.arkhipov.MyThirdTestAppSpringBoot.model.Request;
-import ru.arkhipov.MyThirdTestAppSpringBoot.model.Response;
-import ru.arkhipov.MyThirdTestAppSpringBoot.service.ModifyResponseService;
-import ru.arkhipov.MyThirdTestAppSpringBoot.service.ValidationService;
+import ru.arkhipov.MyThirdTestAppSpringBoot.service.response.ModifyResponseService;
+import ru.arkhipov.MyThirdTestAppSpringBoot.service.validation.ValidationService;
 import ru.arkhipov.MyThirdTestAppSpringBoot.util.DateTimeUtil;
+import ru.arkhipov.MyThirdTestAppSpringBoot.exception.ValidationFailedException;
+import ru.arkhipov.MyThirdTestAppSpringBoot.exception.UnsupportedCodeException;
+
+import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Date;
+
 
 @Slf4j
 @RestController
@@ -32,6 +35,7 @@ public class MyController {
 
     public MyController(
             ValidationService validationService,
+
             @Qualifier("ModifySystemTimeResponseService")
             ModifyResponseService modifyResponseService) {
 
@@ -64,6 +68,7 @@ public class MyController {
 
         log.info("Создан первоначальный ответ: {}", response);
 
+
         try {
             validationService.isValid(bindingResult);
 
@@ -77,6 +82,7 @@ public class MyController {
                 throw new UnsupportedCodeException(
                         "Не поддерживаемая ошибка");
             }
+
 
         } catch (ValidationFailedException e) {
 
@@ -108,8 +114,10 @@ public class MyController {
 
             log.info("Ответ после непредвиденной ошибки: {}", response);
 
-            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(
+                    response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
+
 
         response = modifyResponseService.modify(response);
 
@@ -117,4 +125,5 @@ public class MyController {
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
 }

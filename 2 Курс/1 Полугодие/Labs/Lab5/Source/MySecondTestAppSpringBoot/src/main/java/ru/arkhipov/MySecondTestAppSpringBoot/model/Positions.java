@@ -1,6 +1,8 @@
 package ru.arkhipov.MySecondTestAppSpringBoot.model;
 
+
 import lombok.Getter;
+
 
 @Getter
 public enum Positions {
@@ -19,4 +21,5 @@ public enum Positions {
         this.positionCoefficient = positionCoefficient;
         this.isManager = isManager;
     }
+
 }

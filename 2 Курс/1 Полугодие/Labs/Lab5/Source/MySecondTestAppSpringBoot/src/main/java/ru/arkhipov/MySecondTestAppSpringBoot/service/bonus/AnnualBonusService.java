@@ -1,7 +1,9 @@
-package ru.arkhipov.MySecondTestAppSpringBoot.service;
+package ru.arkhipov.MySecondTestAppSpringBoot.service.bonus;
+
 
 import org.springframework.stereotype.Service;
 import ru.arkhipov.MySecondTestAppSpringBoot.model.Positions;
+
 
 @Service
 public interface AnnualBonusService {
@@ -9,4 +11,5 @@ public interface AnnualBonusService {
     double calculate(Positions positions, double salary, double bonus, int workDays);
 
     double calculateQuarterly(Positions positions, double salary, double bonus, int workDays);
+
 }

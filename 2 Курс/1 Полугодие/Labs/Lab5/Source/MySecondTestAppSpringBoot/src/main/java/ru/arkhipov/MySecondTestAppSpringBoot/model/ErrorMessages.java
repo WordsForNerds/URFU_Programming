@@ -1,6 +1,8 @@
 package ru.arkhipov.MySecondTestAppSpringBoot.model;
 
+
 import com.fasterxml.jackson.annotation.JsonValue;
+
 
 public enum ErrorMessages {
 

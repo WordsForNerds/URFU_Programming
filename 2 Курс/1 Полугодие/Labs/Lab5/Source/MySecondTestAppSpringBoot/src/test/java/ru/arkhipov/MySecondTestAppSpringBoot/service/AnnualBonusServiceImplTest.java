@@ -2,6 +2,8 @@ package ru.arkhipov.MySecondTestAppSpringBoot.service;
 
 import org.junit.jupiter.api.Test;
 import ru.arkhipov.MySecondTestAppSpringBoot.model.Positions;
+import ru.arkhipov.MySecondTestAppSpringBoot.service.bonus.AnnualBonusServiceImpl;
+
 import java.time.Year;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;

@@ -1,10 +1,13 @@
-package ru.arkhipov.MySecondTestAppSpringBoot.service;
+package ru.arkhipov.MySecondTestAppSpringBoot.service.request;
+
 
 import org.springframework.stereotype.Service;
 import ru.arkhipov.MySecondTestAppSpringBoot.model.Request;
+
 
 @Service
 public interface ModifyRequestService {
 
     void modify(Request request);
+
 }

@@ -1,4 +1,5 @@
-package ru.arkhipov.MySecondTestAppSpringBoot.service;
+package ru.arkhipov.MySecondTestAppSpringBoot.service.request;
+
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -7,22 +8,16 @@ import org.springframework.http.MediaType;
 import lombok.extern.slf4j.Slf4j;
 
 import ru.arkhipov.MySecondTestAppSpringBoot.model.Request;
-import ru.arkhipov.MySecondTestAppSpringBoot.model.Systems;
-import org.springframework.beans.factory.annotation.Qualifier;
+
 
 @Slf4j
 @Service
-@Qualifier("ModifySystemNameRequestService")
-public class ModifySystemNameRequestService implements ModifyRequestService {
+public class SendRequestServiceImpl implements SendRequestService {
 
     @Override
-    public void modify(Request request) {
+    public void send(Request request) {
 
-        log.info("Запрос до изменения: {}", request);
-
-        request.setSystemName(Systems.CRM);
-
-        log.info("Запрос после изменения: {}", request);
+        log.info("Отправляем запрос второму сервису: {}", request);
 
         RestClient.create()
                 .post()
@@ -31,5 +26,8 @@ public class ModifySystemNameRequestService implements ModifyRequestService {
                 .body(request)
                 .retrieve()
                 .toBodilessEntity();
+
+        log.info("Запрос успешно отправлен второму сервису");
     }
+    
 }

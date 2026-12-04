@@ -1,5 +1,6 @@
 package ru.arkhipov.MySecondTestAppSpringBoot.model;
 
+
 import lombok.Data;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
@@ -9,6 +10,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Max;
+
 
 @Data
 @Builder
@@ -30,7 +32,7 @@ public class Request {
 
     @NotBlank
     private String systemTime;
-
+    
     private String source;
 
     private Positions position;
@@ -64,4 +66,5 @@ public class Request {
                 ", smsCode=" + smsCode +
                 '}';
     }
+
 }

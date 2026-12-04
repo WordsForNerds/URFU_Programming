@@ -1,7 +1,9 @@
-package ru.arkhipov.MySecondTestAppSpringBoot.service;
+package ru.arkhipov.MyThirdTestAppSpringBoot.service.response;
+
 
 import org.springframework.stereotype.Service;
-import ru.arkhipov.MySecondTestAppSpringBoot.model.Response;
+import ru.arkhipov.MyThirdTestAppSpringBoot.model.Response;
+
 
 @Service
 public interface ModifyResponseService {

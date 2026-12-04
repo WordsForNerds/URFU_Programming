@@ -1,6 +1,8 @@
 package ru.arkhipov.MyThirdTestAppSpringBoot.model;
 
+
 import com.fasterxml.jackson.annotation.JsonValue;
+
 
 public enum Codes {
 
@@ -22,4 +24,5 @@ public enum Codes {
     public String toString() {
         return name;
     }
+
 }

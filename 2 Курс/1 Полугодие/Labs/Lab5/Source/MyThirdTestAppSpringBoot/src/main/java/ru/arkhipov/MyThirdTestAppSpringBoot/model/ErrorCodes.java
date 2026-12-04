@@ -1,6 +1,8 @@
 package ru.arkhipov.MyThirdTestAppSpringBoot.model;
 
+
 import com.fasterxml.jackson.annotation.JsonValue;
+
 
 public enum ErrorCodes {
 
@@ -24,4 +26,5 @@ public enum ErrorCodes {
     public String toString() {
         return name;
     }
+
 }

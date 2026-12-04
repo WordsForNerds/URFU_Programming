@@ -1,8 +1,12 @@
-package ru.arkhipov.MySecondTestAppSpringBoot.service;
+package ru.arkhipov.MySecondTestAppSpringBoot.service.bonus;
+
+
+import ru.arkhipov.MySecondTestAppSpringBoot.model.Positions;
+import ru.arkhipov.MySecondTestAppSpringBoot.service.bonus.AnnualBonusServiceImpl;
 
 import org.springframework.stereotype.Service;
-import ru.arkhipov.MySecondTestAppSpringBoot.model.Positions;
 import java.time.Year;
+
 
 @Service
 public class AnnualBonusServiceImpl implements AnnualBonusService {
@@ -24,4 +28,5 @@ public class AnnualBonusServiceImpl implements AnnualBonusService {
 
         return calculate(positions, salary, bonus, workDays) / 4;
     }
+
 }

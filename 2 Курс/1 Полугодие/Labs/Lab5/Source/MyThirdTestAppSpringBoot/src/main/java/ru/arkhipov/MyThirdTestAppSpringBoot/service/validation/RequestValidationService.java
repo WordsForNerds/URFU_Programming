@@ -1,11 +1,14 @@
-package ru.arkhipov.MyThirdTestAppSpringBoot.service;
+package ru.arkhipov.MyThirdTestAppSpringBoot.service.validation;
+
 
 import lombok.extern.slf4j.Slf4j;
-import ru.arkhipov.MyThirdTestAppSpringBoot.exception.ValidationFailedException;
 
 import org.springframework.stereotype.Service;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
+
+import ru.arkhipov.MyThirdTestAppSpringBoot.exception.ValidationFailedException;
+
 
 @Slf4j
 @Service
@@ -28,4 +31,5 @@ public class RequestValidationService implements ValidationService {
                     bindingResult.getFieldError().toString());
         }
     }
+
 }

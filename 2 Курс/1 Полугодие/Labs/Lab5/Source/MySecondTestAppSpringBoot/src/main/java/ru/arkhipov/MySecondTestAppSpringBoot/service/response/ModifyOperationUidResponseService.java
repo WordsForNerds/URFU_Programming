@@ -1,12 +1,15 @@
-package ru.arkhipov.MyThirdTestAppSpringBoot.service;
+package ru.arkhipov.MySecondTestAppSpringBoot.service.response;
+
 
 import lombok.extern.slf4j.Slf4j;
-import ru.arkhipov.MyThirdTestAppSpringBoot.model.Response;
 
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Qualifier;
 
+import ru.arkhipov.MySecondTestAppSpringBoot.model.Response;
+
 import java.util.UUID;
+
 
 @Slf4j
 @Service
@@ -29,4 +32,5 @@ public class ModifyOperationUidResponseService
 
         return response;
     }
+
 }

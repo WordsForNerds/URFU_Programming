@@ -1,13 +1,16 @@
-package ru.arkhipov.MySecondTestAppSpringBoot.service;
+package ru.arkhipov.MyThirdTestAppSpringBoot.service.response;
+
 
 import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Qualifier;
 
-import ru.arkhipov.MySecondTestAppSpringBoot.model.Response;
-import ru.arkhipov.MySecondTestAppSpringBoot.util.DateTimeUtil;
+import ru.arkhipov.MyThirdTestAppSpringBoot.model.Response;
+import ru.arkhipov.MyThirdTestAppSpringBoot.util.DateTimeUtil;
 
 import java.util.Date;
+
 
 @Slf4j
 @Service
@@ -29,4 +32,5 @@ public class ModifySystemTimeResponseService
 
         return response;
     }
+
 }
