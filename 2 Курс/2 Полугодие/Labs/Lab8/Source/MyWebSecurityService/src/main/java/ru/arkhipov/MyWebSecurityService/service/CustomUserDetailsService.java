@@ -6,11 +6,12 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
+import org.springframework.stereotype.Service;
+
+import java.util.stream.Collectors;
+
 import ru.arkhipov.MyWebSecurityService.entity.User;
 import ru.arkhipov.MyWebSecurityService.repository.UserRepository;
-
-import org.springframework.stereotype.Service;
-import java.util.stream.Collectors;
 
 
 @Service
@@ -18,7 +19,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     private UserRepository userRepository;
 
-    public CustomUserDetailsService(UserRepository userRepository) {
+    public CustomUserDetailsService(UserRepository userRepository) { 
 
         this.userRepository = userRepository;
     }
@@ -31,8 +32,8 @@ public class CustomUserDetailsService implements UserDetailsService {
         if (user != null) {
 
             return new org.springframework.security.core.userdetails.User(
-                    user.getEmail(), 
-                    user.getPassword(), 
+                    user.getEmail(),
+                    user.getPassword(),
                     user.getRoles().stream()
                             .map(role -> new SimpleGrantedAuthority(role.getName()))
                             .collect(Collectors.toList())
@@ -40,7 +41,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         } else {
 
-            throw new UsernameNotFoundException("Invalid email or password"); // Выбрасываем ошибку, если пароль или почта неправильные
+            throw new UsernameNotFoundException("Invalid email or password");
         }
     }
 

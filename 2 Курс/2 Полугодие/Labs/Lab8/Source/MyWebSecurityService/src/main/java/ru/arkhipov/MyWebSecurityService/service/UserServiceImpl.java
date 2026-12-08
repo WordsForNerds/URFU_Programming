@@ -31,6 +31,7 @@ public class UserServiceImpl implements UserService {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
+
     }
 
     @Override
@@ -47,6 +48,7 @@ public class UserServiceImpl implements UserService {
         if (role == null) {
 
             role = checkRoleExist();
+
         }
 
         user.setRoles(Arrays.asList(role));
