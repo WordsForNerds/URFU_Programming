@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Factory Employee Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous">
+
+    <link href="https://cdn.datatables.net/v/bs4/dt-1.10.25/datatables.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand border-end border-secondary pe-3" th:href="@{/index}">Factory Employee Management System</a>
+
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+            <li class="nav-item me-5">
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="btn nav-link active">Logout</button>
+                </form>
+            </li>
+
+            <li class="nav-item" style="min-width: 76px;" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/users}">Users</a>
+            </li>
+
+            <li class="nav-item" style="min-width: 108px;">
+                <a class="nav-link active fw-bold text-white" aria-current="page" th:href="@{/list}">Employees</a>
+            </li>
+
+            <li class="nav-item" style="min-width: 112px;">
+                <a class="nav-link" th:href="@{/specialties}">Specialties</a>
+            </li>
+
+            <li class="nav-item" style="min-width: 116px;" sec:authorize="hasAnyRole('READ_ONLY', 'USER', 'ADMIN')">
+                <a class="nav-link" th:href="@{/calculation}">Calculation</a>
+            </li>
+
+            <li class="nav-item" style="min-width: 76px;" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/logs}">Logs</a>
+            </li>
+
+            <li class="nav-item ms-5" style="min-width: 76px;">
+                <a class="nav-link" th:href="@{/about}">About</a>
+            </li>
+
+
+        </ul>
+
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <h2>List of Employees</h2>
+
+    <a th:href="@{/addEmployeeForm}" sec:authorize="hasAnyRole('ADMIN','USER')" class="btn btn-primary">Add Employee</a>
+
+    <br/><br/>
+
+    <table class="table table-bordered table-striped" id="employeeTable">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Surname</th>
+                <th>Patronymic</th>
+                <th>Age</th>
+                <th>Salary</th>
+                <th>Specialty</th>
+                <th sec:authorize="hasRole('ADMIN')">Created By</th>
+                <th sec:authorize="hasAnyRole('ADMIN','USER')">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="employee : ${employees}">
+
+                <td th:text="${employee.name}"></td>
+                <td th:text="${employee.surname}"></td>
+                <td th:text="${employee.patronymic}"></td>
+                <td th:text="${employee.age}"></td>
+                <td th:text="${employee.salary}"></td>
+                <td sec:authorize="hasAnyRole('ADMIN','READ_ONLY')"
+                    th:text="${employee.specialty != null ? employee.specialty.name : 'Not assigned'}"></td>
+                <td sec:authorize="!hasAnyRole('ADMIN','READ_ONLY')"
+                    th:text="${employee.specialty != null and employee.specialty.ownerEmail == employee.ownerEmail ? employee.specialty.name : 'Not assigned'}"></td>
+
+                <td sec:authorize="hasRole('ADMIN')"
+                    th:text="${employee.ownerEmail != null and ownerNames.containsKey(employee.ownerEmail) ? ownerNames[employee.ownerEmail] : 'Unknown'}"></td>
+
+                <td sec:authorize="hasAnyRole('ADMIN','USER')">
+
+                    <a th:href="@{/showUpdateForm(employeeId=${employee.id})}" class="btn btn-warning">Update</a>
+
+                    <form th:action="@{/deleteEmployee}" method="post" class="d-inline">
+
+                        <input type="hidden" name="employeeId" th:value="${employee.id}"/>
+
+                        <button type="submit" class="btn btn-danger">Delete</button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script src="https://cdn.datatables.net/v/bs4/dt-1.10.25/datatables.min.js"></script>
+
+<script>
+
+    $(document).ready(function() {
+        $("#employeeTable").DataTable({
+            'aoColumnDefs': $('#employeeTable thead th:last').text().trim() === 'Actions'
+                ? [{ 'bSortable': false, 'aTargets': [-1] }]
+                : []
+        });
+    });
+
+</script>
+
+</body>
+</html>

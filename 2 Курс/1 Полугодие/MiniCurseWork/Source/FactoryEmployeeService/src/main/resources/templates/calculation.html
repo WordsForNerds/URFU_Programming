@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Salary Calculation</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand border-end border-secondary pe-3" th:href="@{/index}">Factory Employee Management System</a>
+
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+            <li class="nav-item me-5">
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="btn nav-link active">Logout</button>
+                </form>
+            </li>
+
+            <li class="nav-item" style="min-width: 76px;" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/users}">Users</a>
+            </li>
+
+            <li class="nav-item" style="min-width: 108px;">
+                <a class="nav-link" th:href="@{/list}">Employees</a>
+            </li>
+
+            <li class="nav-item" style="min-width: 112px;">
+                <a class="nav-link" th:href="@{/specialties}">Specialties</a>
+            </li>
+
+            <li class="nav-item" style="min-width: 116px;" sec:authorize="hasAnyRole('READ_ONLY', 'USER', 'ADMIN')">
+                <a class="nav-link active fw-bold text-white" aria-current="page" th:href="@{/calculation}">Calculation</a>
+            </li>
+
+            <li class="nav-item" style="min-width: 76px;" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/logs}">Logs</a>
+            </li>
+
+            <li class="nav-item ms-5" style="min-width: 76px;">
+                <a class="nav-link" th:href="@{/about}">About</a>
+            </li>
+
+
+        </ul>
+
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <h2>Salary Calculation</h2>
+
+    <div th:if="${error != null}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+    <div th:if="${#lists.isEmpty(employees)}" class="alert alert-info" role="status">
+        No employees available for your account.
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <form th:action="@{/calculation}" method="get">
+                <div class="mb-3">
+                    <label for="employeeId" class="form-label">Employee</label>
+                    <select id="employeeId" name="employeeId" class="form-select" required>
+                        <option value="" th:selected="${employeeId == null}">Select Employee</option>
+                        <option th:each="employee : ${employees}"
+                                th:value="${employee.id}"
+                                th:text="${employee.name + ' ' + employee.surname + (employee.patronymic != null ? ' ' + employee.patronymic : '')}"
+                                th:attr="data-salary=${employee.salary}"
+                                th:selected="${employee.id == employeeId}"></option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="monthlySalary" class="form-label">Monthly Salary (RUB)</label>
+                    <input type="text" id="monthlySalary" class="form-control" readonly th:value="${monthlySalary}">
+                </div>
+
+                <div class="mb-3">
+                    <label for="bonusPercent" class="form-label">Annual Bonus (%)</label>
+                    <input type="number"
+                           id="bonusPercent"
+                           name="bonusPercent"
+                           class="form-control"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           th:value="${bonusPercent}"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" th:disabled="${#lists.isEmpty(employees)}">Calculate</button>
+            </form>
+
+            <div class="card mt-4" th:if="${annualSalary != null}" id="calculationResults">
+                <div class="card-body">
+                    <h4 class="card-title">Calculation Results</h4>
+                    <p class="text-muted" th:text="${calculatedEmployee}"></p>
+                    <table class="table mb-0">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Annual Salary</th>
+                                <td class="text-end" th:text="${annualSalary + ' RUB'}"></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Annual Bonus</th>
+                                <td class="text-end" th:text="${annualBonus + ' RUB'}"></td>
+                            </tr>
+                            <tr class="fw-bold">
+                                <th scope="row">Total Annual Income</th>
+                                <td class="text-end text-success" th:text="${totalIncome + ' RUB'}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-muted small mt-3 mb-0">Amounts before taxes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const employeeSelect = document.getElementById('employeeId');
+    const monthlySalary = document.getElementById('monthlySalary');
+    const bonusPercent = document.getElementById('bonusPercent');
+    const calculationResults = document.getElementById('calculationResults');
+
+    function updateMonthlySalary() {
+        const selected = employeeSelect.options[employeeSelect.selectedIndex];
+        monthlySalary.value = selected ? (selected.dataset.salary || '') : '';
+    }
+
+    function hideOldResults() {
+        if (calculationResults) {
+            calculationResults.hidden = true;
+        }
+    }
+
+    employeeSelect.addEventListener('change', function () {
+        updateMonthlySalary();
+        hideOldResults();
+    });
+    bonusPercent.addEventListener('input', hideOldResults);
+    updateMonthlySalary();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+    "properties": [
+        {
+            "name": "app.admin.email",
+            "type": "java.lang.String",
+            "description": "Default administrator email."
+        },
+        {
+            "name": "app.admin.password",
+            "type": "java.lang.String",
+            "description": "Default administrator password."
+        }
+    ]
+}
